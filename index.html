@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novelle | Premium Reading Platform</title>
+    <meta name="description" content="A modern AI-powered reading experience for learning, productivity, and analytics." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="dark" dir="ltr">
+    <div class="app-shell">
+      <header class="topbar glass">
+        <a href="#" class="brand">✦ Novelle</a>
+        <nav class="nav-links">
+          <a href="#library" data-en="Library" data-ar="المكتبة">Library</a>
+          <a href="#analytics" data-en="Analytics" data-ar="التحليلات">Analytics</a>
+          <a href="#ai" data-en="AI Assistant" data-ar="المساعد الذكي">AI Assistant</a>
+          <a href="#plans" data-en="Plans" data-ar="الخطط">Plans</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" id="langToggle" class="ghost-btn">العربية</button>
+          <button type="button" id="themeToggle" class="ghost-btn">☀️</button>
+          <button type="button" id="planToggle" class="primary-btn" data-en="Free Plan" data-ar="الخطة المجانية">Free Plan</button>
+          <button type="button" id="loginBtn" class="secondary-btn" data-en="Login" data-ar="تسجيل الدخول">Login</button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="hero glass">
+          <div class="hero-copy">
+            <p class="eyebrow" data-en="Smart reading experience" data-ar="تجربة قراءة ذكية">Smart reading experience</p>
+            <h1 data-en="Read smarter. Learn faster. Grow every day." data-ar="اقرأ بذكاء. وتعلّم بسرعة. ونم كل يوم.">Read smarter. Learn faster. Grow every day.</h1>
+            <p class="hero-text" data-en="A premium reading app for students, professionals, and lifelong learners with AI support, analytics, and a calm, focused reader." data-ar="تطبيق قراءة مميز للطلاب والمهنيين والمتعلمين على مدار الحياة مع دعم ذكي وتحليلات وواجهة قراءة هادئة ومركزة.">A premium reading app for students, professionals, and lifelong learners with AI support, analytics, and a calm, focused reader.</p>
+            <div class="hero-actions">
+              <button type="button" id="startReadingBtn" class="primary-btn" data-en="Start Reading" data-ar="ابدأ القراءة">Start Reading</button>
+              <button type="button" id="exploreLibraryBtn" class="secondary-btn" data-en="Explore Library" data-ar="استكشف المكتبة">Explore Library</button>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <strong id="streakValue">0</strong>
+                <span data-en="Reading streak" data-ar="سلسلة القراءة">Reading streak</span>
+              </div>
+              <div>
+                <strong id="pagesValue">0</strong>
+                <span data-en="Pages today" data-ar="صفحات اليوم">Pages today</span>
+              </div>
+              <div>
+                <strong id="booksValue">0</strong>
+                <span data-en="Books completed" data-ar="كتب مكتملة">Books completed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <p class="eyebrow" data-en="Continue reading" data-ar="متابعة القراءة">Continue reading</p>
+            <h3 id="continueBookTitle">Atomic Habits</h3>
+            <p id="continueBookMeta">James Clear • Productivity</p>
+            <div class="progress-bar"><div id="continueProgressBar" class="progress-fill"></div></div>
+            <div class="progress-meta">
+              <span id="continueProgressText">0% complete</span>
+              <button type="button" id="continueReadingBtn" class="secondary-btn" data-en="Resume" data-ar="متابعة">Resume</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel glass" id="library">
+          <div class="panel-header">
+            <div>
+              <p class="section-label" data-en="Book Library" data-ar="مكتبة الكتب">Book Library</p>
+              <h2 data-en="Discover your next focused read" data-ar="اكتشف القراءة القادمة المركزة">Discover your next focused read</h2>
+            </div>
+            <input type="text" id="searchInput" class="search-input" data-en="Search by title or author" data-ar="ابحث عن العنوان أو المؤلف" placeholder="Search by title or author" />
+          </div>
+          <div id="bookList" class="book-grid"></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel glass" id="readerPanel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label" data-en="Reading Experience" data-ar="تجربة القراءة">Reading Experience</p>
+                <h2 id="activeBookTitle">Atomic Habits</h2>
+              </div>
+              <div class="badge" id="activeBookBadge">Free</div>
+            </div>
+
+            <div class="reader-meta">
+              <div>
+                <strong id="activeBookAuthor">James Clear</strong>
+                <span id="activeBookCategory">Productivity</span>
+              </div>
+              <div class="reader-progress">
+                <span id="progressPercent">0%</span>
+                <div class="progress-bar wide"><div id="readerProgressBar" class="progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="reader-toolbar">
+              <button type="button" id="prevChapterBtn" class="ghost-btn" data-en="Previous" data-ar="السابق">Previous</button>
+              <button type="button" id="nextChapterBtn" class="primary-btn" data-en="Next" data-ar="التالي">Next</button>
+              <button type="button" id="ttsBtn" class="ghost-btn" data-en="Read aloud" data-ar="اقرأ بصوت">Read aloud</button>
+            </div>
+
+            <article id="readerContent" class="reader-content"></article>
+
+            <div class="reader-footer">
+              <span id="readerStatus">Start reading to track your progress.</span>
+              <button type="button" id="markCompleteBtn" class="secondary-btn" data-en="Mark complete" data-ar="تحديد مكتمل">Mark complete</button>
+            </div>
+          </section>
+
+          <aside class="sidebar">
+            <section class="panel glass" id="analytics">
+              <p class="section-label" data-en="Reading Insights" data-ar="رؤى القراءة">Reading Insights</p>
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <strong id="insightPages">0</strong>
+                  <span data-en="Pages today" data-ar="صفحات اليوم">Pages today</span>
+                </div>
+                <div class="stat-card">
+                  <strong id="insightStreak">0</strong>
+                  <span data-en="Current streak" data-ar="السلسلة الحالية">Current streak</span>
+                </div>
+                <div class="stat-card">
+                  <strong id="insightBooks">0</strong>
+                  <span data-en="Completed books" data-ar="الكتب المكتملة">Completed books</span>
+                </div>
+                <div class="stat-card">
+                  <strong id="insightPlan">Free</strong>
+                  <span data-en="Active plan" data-ar="الخطة النشطة">Active plan</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel glass" id="ai">
+              <p class="section-label" data-en="AI Assistant" data-ar="المساعد الذكي">AI Assistant</p>
+              <div class="ai-actions">
+                <button type="button" class="ghost-btn ai-btn" data-action="summarize" data-en="Summarize" data-ar="تلخيص">Summarize</button>
+                <button type="button" class="ghost-btn ai-btn" data-action="explain" data-en="Explain" data-ar="شرح">Explain</button>
+                <button type="button" class="ghost-btn ai-btn" data-action="translate" data-en="Translate" data-ar="ترجمة">Translate</button>
+              </div>
+              <div id="aiOutput" class="ai-output" data-en="Select an AI action to explore the current chapter." data-ar="اختر إجراءً ذكياً لاستكشاف الفصل الحالي.">Select an AI action to explore the current chapter.</div>
+            </section>
+
+            <section class="panel glass" id="plans">
+              <p class="section-label" data-en="Subscription" data-ar="الاشتراك">Subscription</p>
+              <div class="plan-switch">
+                <button type="button" class="plan-pill active" data-plan="free" data-en="Free" data-ar="مجاني">Free</button>
+                <button type="button" class="plan-pill" data-plan="premium" data-en="Premium" data-ar="مميز">Premium</button>
+              </div>
+              <div class="plan-card">
+                <h3 id="planTitle">Free Plan</h3>
+                <p id="planDescription">Enjoy the basics with a curated library and reading insights.</p>
+                <ul id="planFeatures"></ul>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div id="loginModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card glass">
+        <div class="modal-header">
+          <h3 id="authTitle" data-en="Welcome back" data-ar="مرحبًا بعودتك">Welcome back</h3>
+          <button type="button" id="closeLoginModal" class="ghost-btn">✕</button>
+        </div>
+
+        <div class="auth-toggle">
+          <button type="button" id="showLoginForm" class="auth-tab active" data-en="Login" data-ar="تسجيل الدخول">Login</button>
+          <button type="button" id="showSignupForm" class="auth-tab" data-en="Create account" data-ar="إنشاء حساب">Create account</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active-form">
+          <label>
+            <span data-en="Email" data-ar="البريد الإلكتروني">Email</span>
+            <input type="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span data-en="Password" data-ar="كلمة المرور">Password</span>
+            <input type="password" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="primary-btn full-width" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</button>
+        </form>
+
+        <form id="signupForm" class="auth-form">
+          <label>
+            <span data-en="Full name" data-ar="الاسم الكامل">Full name</span>
+            <input type="text" placeholder="Your name" required />
+          </label>
+          <label>
+            <span data-en="Email" data-ar="البريد الإلكتروني">Email</span>
+            <input type="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span data-en="Password" data-ar="كلمة المرور">Password</span>
+            <input type="password" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="primary-btn full-width" data-en="Create account" data-ar="إنشاء حساب">Create account</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
